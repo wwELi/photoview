@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  photoview:
+    image: viktorstrate/photoview:latest
+    container_name: photoview
+    ports:
+      - "8080:80"
+    environment:
+      - PHOTOVIEW_DATABASE_DRIVER=sqlite
+      - PHOTOVIEW_SQLITE_PATH=/app/data/database.db
+      - PHOTOVIEW_PUBLIC_ENDPOINT=http://localhost:8080
+    volumes:
+      - ./data:/app/data
+      - /Users/wei.wang/Desktop/material:/media/photos
+    restart: unless-stopped
